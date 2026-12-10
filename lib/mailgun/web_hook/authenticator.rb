@@ -82,7 +82,7 @@ module Mailgun
 
         # From Devise : https://github.com/plataformatec/devise/blob/master/lib/devise.rb#L485
         # constant-time comparison algorithm to prevent timing attacks
-        # rubocop:disable Naming/MethodParameterName, Layout/CommentIndentation
+        # rubocop:disable-next Naming/MethodParameterName
         def secure_compare?(a, b)
           return false if a.blank? || b.blank? || a.bytesize != b.bytesize
 
@@ -92,7 +92,6 @@ module Mailgun
           b.each_byte { |byte| res |= byte ^ l.shift }
           res.zero?
         end
-        # rubocop:enable Naming/MethodParameterName, Layout/CommentIndentation
 
     end
   end
