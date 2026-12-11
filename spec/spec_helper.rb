@@ -16,7 +16,6 @@ end
 Warning.ignore(/OpenStruct use is discouraged for performance reasons/)
 
 require 'simplecov'
-require 'simplecov_json_formatter'
 
 # Start SimpleCov
 SimpleCov.start do
