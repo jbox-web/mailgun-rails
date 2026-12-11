@@ -30,7 +30,9 @@ RSpec.describe 'Ractor compatibility', if: defined?(Ractor) do # rubocop:disable
   let(:event) { Ractor.make_shareable({ 'event' => 'delivered', 'recipient' => 'someone@example.net' }) }
 
   around do |example|
-    categories = %i[experimental performance].index_with { |category| Warning[category] }
+    # The performance category only exists from Ruby 3.3 on.
+    names = RUBY_VERSION >= '3.3' ? %i[experimental performance] : %i[experimental]
+    categories = names.index_with { |category| Warning[category] }
     categories.each_key { |category| Warning[category] = false }
     example.run
   ensure
